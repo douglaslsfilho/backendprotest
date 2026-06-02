@@ -7,6 +7,7 @@ interface CreateMateriaisPlanejadoDTO {
   idMaterial: number;
   idAtividade: number;
   quantidade_planejada: number;
+  valor_unitario_adquirido?: number | null;
 }
 
 export class MateriaisPlanejadoService {
@@ -54,17 +55,14 @@ export class MateriaisPlanejadoService {
         throw new Error("Atividade informada não existe");
       }
 
-      const validacao = await MateriaisPlanejadoRepository.findOne({
-        where: {
-          idAtividade: data.idAtividade,
-          idMaterial: data.idMaterial,
-          isDeleted: false,
-        },
-        transaction,
-      });
-
-      if (validacao) {
-        throw new Error("Este material já foi planejado para esta atividade");
+      if (
+        data.valor_unitario_adquirido !== undefined &&
+        data.valor_unitario_adquirido !== null
+      ) {
+        await material.update(
+          { valor_unitario_adquirido: Number(data.valor_unitario_adquirido) },
+          { transaction }
+        );
       }
 
       const materiaisPlanejado = await MateriaisPlanejadoRepository.create(
@@ -72,6 +70,7 @@ export class MateriaisPlanejadoService {
           idAtividade: data.idAtividade,
           idMaterial: data.idMaterial,
           quantidade_planejada: data.quantidade_planejada,
+          isDeleted: false,
         },
         {
           transaction,

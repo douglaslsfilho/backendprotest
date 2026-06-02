@@ -9,6 +9,7 @@ import atividadesRouter from "./Controller/atividades/atividades.router";
 import atividadesDependenciaRouter from "./Controller/atividades-dependencia/atividades-dependencia.router";
 import marcoRouter from "./Controller/marco/marco.router";
 import colaboradoresRouter from "./Controller/colaboradores/colaboradores.router";
+import perfisColaboradoresRouter from "./Controller/perfisColaboradores/perfisColaboradores.router";
 import custosRouter from "./Controller/custos/custos.router";
 
 class Application {
@@ -38,6 +39,7 @@ class Application {
     );
     this.application.use("/marco/", marcoRouter);
     this.application.use("/colaboradores/", colaboradoresRouter);
+    this.application.use("/perfisColaboradores/", perfisColaboradoresRouter);
     this.application.use("/custos/", custosRouter);
   }
 }

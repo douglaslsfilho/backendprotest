@@ -12,6 +12,7 @@ import { FindMateriaisPlanejadoController } from "../materiais-planejado/find/fi
 import { CreatePerfisPlanejadoController } from "../perfisPlanejado/create/create-perfisPlanejado.controller";
 import { ListPerfisPlanejadoController } from "../perfisPlanejado/list/list-perfisPlanejado.controller";
 import { FindPerfisPlanejadoController } from "../perfisPlanejado/find/find-perfisPlanejado.controller";
+import { DeleteMateriaisPlanejadoController } from "../materiais-planejado/delete/delete-materiaisPlanejado.controller";
 
 class AtividadesRouter {
   public router: Router;
@@ -68,6 +69,11 @@ class AtividadesRouter {
     this.router.get(
       "/materiaisPlanejado/:id",
       adapterRouter(new FindMateriaisPlanejadoController()),
+    );
+
+    this.router.delete(
+      "/materiaisPlanejado/:id",
+      adapterRouter(new DeleteMateriaisPlanejadoController()),
     );
 
     this.router.get(

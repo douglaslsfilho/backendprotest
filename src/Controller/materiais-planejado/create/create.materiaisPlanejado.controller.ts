@@ -9,11 +9,8 @@ import { MateriaisPlanejadoService } from "../../../Service/materiaisPlanejado.s
 export class CreateMateriaisPlanejadoController implements Controller {
   async handle(httpRequest: HttpRequest): Promise<HttpResponse> {
     try {
-      const { body, logged, params } = httpRequest;
+      const { body, params } = httpRequest;
 
-      if (!logged) {
-        return badRequest("Usuário não autenticado");
-      }
 
       const { idAtividade } = params;
 

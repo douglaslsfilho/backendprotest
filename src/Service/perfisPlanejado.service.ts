@@ -74,6 +74,7 @@ export class PerfisPlanejadoService {
           idAtividade: data.idAtividade,
           idPerfilColaborador: data.idPerfilColaborador,
           hh_planejada: data.hh_planejada,
+          isDeleted: false,
         },
         {
           transaction,
